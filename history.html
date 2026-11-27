@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<!--
+"""""
+歷史頁：台南概述、年表、名人、小知識
+History page: overview, timeline, famous people, fun facts
+"""""
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>History – Discover Tainan</title>
+    <meta name="description" content="The 400-year history of Tainan, from Dutch forts to the modern city, and famous people connected to Tainan.">
+    <meta name="author" content="Team Tainan – ITW project">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <!--
+    """""
+    頁首與全站導覽列（每一頁都一樣）
+    Header with global navigation (same on every page)
+    """""
+    -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span>Discover <strong>Tainan</strong></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+                <span class="menu-icon" aria-hidden="true"></span>
+                <span class="menu-label">Menu</span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html" aria-current="page">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--
+    """""
+    主要內容：CSS Grid 版面（橫幅 / 左側欄 / 右側內容）
+    Main content: CSS Grid layout (banner / left sidebar / right content)
+    """""
+    -->
+    <main id="content" class="layout">
+        <header class="page-banner page-banner--history">
+            <h1>History of Tainan</h1>
+            <p>Four hundred years as the gateway to Taiwan.</p>
+        </header>
+
+        <!--
+        """""
+        左側欄：本頁導覽 + 小知識
+        Left column: local navigation + quick facts
+        """""
+        -->
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <nav class="sidebar-box local-nav" aria-labelledby="local-nav-title">
+                    <h2 id="local-nav-title">On this page</h2>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#timeline">Timeline</a></li>
+                        <li><a href="#people">Famous people</a></li>
+                        <li><a href="#did-you-know">Did you know?</a></li>
+                    </ul>
+                </nav>
+
+                <!-- 定義清單 dl / dt / dd 很適合「名稱：內容」/ definition list for "term: value" -->
+                <section class="sidebar-box" aria-labelledby="facts-title">
+                    <h2 id="facts-title">Quick facts</h2>
+                    <dl class="fact-list">
+                        <dt>Chinese name</dt>
+                        <dd>臺南 / 台南 (Táinán)</dd>
+                        <dt>Meaning</dt>
+                        <dd>"Southern Taiwan"</dd>
+                        <dt>Founded</dt>
+                        <dd>1624 (Fort Zeelandia)</dd>
+                        <dt>Capital of Taiwan</dt>
+                        <dd>1683 – 1887</dd>
+                    </dl>
+                </section>
+            </div>
+        </aside>
+
+        <!--
+        """""
+        右側內容
+        Right column: main content
+        """""
+        -->
+        <div class="content">
+            <!-- 麵包屑：目前位置 / breadcrumb: where am I -->
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">History</li>
+                </ol>
+            </nav>
+
+            <!-- 概述：平板以上變成兩欄文字（column-count）/ overview: two text columns on tablets -->
+            <section id="overview">
+                <h2>Overview</h2>
+                <div class="columns-text">
+                    <p>Long before the first Europeans arrived, the coast around today's Tainan was home to the Siraya, one of the indigenous peoples of Taiwan. In 1624 the Dutch East India Company built Fort Zeelandia on a sand bar in Anping and started trading with China and Japan. A Chinese town soon grew on the other side of the lagoon.</p>
+                    <p>In 1662 the Ming loyalist general Koxinga drove the Dutch away and made Tainan the capital of his kingdom. When the Qing dynasty took over Taiwan in 1683, the city stayed the island's capital for another two centuries. This is why so many of Taiwan's oldest temples, schools and city walls are found here.</p>
+                    <p>In 1887 the capital moved north and the city got its present name, Tainan – "southern Taiwan". During the Japanese era (1895–1945) Tainan received modern streets, a railway station and buildings such as the Hayashi Department Store.</p>
+                    <p>Today Tainan is a special municipality with about 1.8 million people. It combines a high-tech science park with a slow, traditional way of life – and it is proud to be called the "cultural capital" of Taiwan.</p>
+                </div>
+            </section>
+
+            <!-- 年表：有順序的清單 ol + time 元素 / timeline: ordered list + time elements -->
+            <section id="timeline">
+                <h2>Timeline</h2>
+                <ol class="timeline">
+                    <li>
+                        <time datetime="1624">1624</time>
+                        <h3>Fort Zeelandia</h3>
+                        <p>The Dutch build a fort in Anping – the beginning of the city.</p>
+                    </li>
+                    <li>
+                        <time datetime="1653">1653</time>
+                        <h3>Fort Provintia</h3>
+                        <p>A second Dutch fort is built; today we know it as Chihkan Tower.</p>
+                    </li>
+                    <li>
+                        <time datetime="1662">1662</time>
+                        <h3>Koxinga takes the island</h3>
+                        <p>After a nine-month siege the Dutch surrender and leave Taiwan.</p>
+                    </li>
+                    <li>
+                        <time datetime="1665">1665</time>
+                        <h3>The first school of Taiwan</h3>
+                        <p>The Confucius Temple is founded as the island's first place of learning.</p>
+                    </li>
+                    <li>
+                        <time datetime="1683">1683</time>
+                        <h3>Qing dynasty</h3>
+                        <p>Tainan becomes the seat of Taiwan Prefecture.</p>
+                    </li>
+                    <li>
+                        <time datetime="1876">1876</time>
+                        <h3>Eternal Golden Castle</h3>
+                        <p>A modern cannon fort is completed to protect the harbour.</p>
+                    </li>
+                    <li>
+                        <time datetime="1887">1887</time>
+                        <h3>A new name</h3>
+                        <p>The capital moves north and the city is renamed Tainan.</p>
+                    </li>
+                    <li>
+                        <time datetime="1932">1932</time>
+                        <h3>Hayashi Department Store</h3>
+                        <p>The first department store in southern Taiwan opens, with one of the first elevators on the island.</p>
+                    </li>
+                    <li>
+                        <time datetime="2010">2010</time>
+                        <h3>Special municipality</h3>
+                        <p>Tainan City and Tainan County merge into one large city.</p>
+                    </li>
+                    <li>
+                        <time datetime="2024">2024</time>
+                        <h3>Tainan 400</h3>
+                        <p>The city celebrates 400 years since the building of Fort Zeelandia.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- 名人：用名字縮寫當頭像 / famous people: initials instead of photos -->
+            <section id="people">
+                <h2>Famous people</h2>
+                <p>People who were born in Tainan, grew up here or shaped its history.</p>
+                <ul class="card-grid">
+                    <li class="person">
+                        <span class="person-initials" aria-hidden="true">K</span>
+                        <div>
+                            <h3>Koxinga <span class="zh">鄭成功</span></h3>
+                            <p class="years">1624 – 1662</p>
+                            <p>General who ended Dutch rule. His shrine in Tainan is still visited by thousands.</p>
+                        </div>
+                    </li>
+                    <li class="person">
+                        <span class="person-initials" aria-hidden="true">YH</span>
+                        <div>
+                            <h3>Yoichi Hatta <span class="zh">八田與一</span></h3>
+                            <p class="years">1886 – 1942</p>
+                            <p>Japanese engineer who built the Wushantou Reservoir that waters the Chianan plain.</p>
+                        </div>
+                    </li>
+                    <li class="person">
+                        <span class="person-initials" aria-hidden="true">YS</span>
+                        <div>
+                            <h3>Yeh Shih-tao <span class="zh">葉石濤</span></h3>
+                            <p class="years">1925 – 2008</p>
+                            <p>Writer born in Tainan, one of the most important authors of Taiwanese literature.</p>
+                        </div>
+                    </li>
+                    <li class="person">
+                        <span class="person-initials" aria-hidden="true">AL</span>
+                        <div>
+                            <h3>Ang Lee <span class="zh">李安</span></h3>
+                            <p class="years">born 1954</p>
+                            <p>Oscar-winning film director who grew up and went to high school in Tainan.</p>
+                        </div>
+                    </li>
+                    <li class="person">
+                        <span class="person-initials" aria-hidden="true">WC</span>
+                        <div>
+                            <h3>Wang Chien-ming <span class="zh">王建民</span></h3>
+                            <p class="years">born 1980</p>
+                            <p>Baseball pitcher born in Tainan who starred for the New York Yankees.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 小知識：圖片靠右、文字繞著圖片（float）/ fun facts: photo on the right, text flows around (float) -->
+            <section id="did-you-know">
+                <h2>Did you know?</h2>
+                <figure class="float-figure">
+                    <img src="images/koxinga.jpg" alt="Red gate of the Koxinga Ancestral Shrine" loading="lazy">
+                    <figcaption>Koxinga Ancestral Shrine</figcaption>
+                </figure>
+                <p>Tainan has one of the highest numbers of temples of all Taiwanese cities. Many of them are several hundred years old, and every neighbourhood has its own protector god.</p>
+                <p>The lagoon that once separated Anping from the town has disappeared – the land was filled in over the centuries. That is why Fort Zeelandia, originally on the coast, now stands far away from the sea.</p>
+                <p>The red bricks of the old Dutch forts were glued together with a mortar made of sugar, sticky rice and crushed sea shells.</p>
+                <!-- class="clear" 結束文繞圖 / class="clear" stops the text wrapping -->
+                <p class="note clear">Want to see these places? Visit our <a href="sights.html">Sights</a> page.</p>
+            </section>
+        </div>
+    </main>
+
+    <!--
+    """""
+    頁尾（每一頁都一樣）
+    Footer (same on every page)
+    """""
+    -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section>
+                <h2>Discover Tainan</h2>
+                <p>An unofficial visitor guide created as a student project for the course Internet Applications (ITW), VUT Brno.</p>
+                <p>Local time in Tainan: <strong id="tainan-time">–</strong></p>
+            </section>
+            <nav aria-label="Footer menu">
+                <h2>Quick links</h2>
+                <ul>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events &amp; news</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Visitor centre</h2>
+                <address>
+                    Tainan Railway Station<br>
+                    No. 4, Sec. 2, Beimen Rd.<br>
+                    North District, Tainan<br>
+                    Tel. 0800-011-765
+                </address>
+            </section>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> Team Tainan · Photos: Wikimedia Commons (see <a href="contact.html#credits">credits</a>)</p>
+        </div>
+    </footer>
+</body>
+</html>

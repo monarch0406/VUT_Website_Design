@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!--
+"""""
+Discover Tainan 首頁（Landing page）
+Discover Tainan – home page (landing page)
+
+用照片輪播吸引訪客，再介紹台南、精選景點、活動倒數和最新消息
+A photo slideshow attracts visitors, followed by an introduction,
+highlights, a festival countdown and the latest news
+"""""
+-->
+<html lang="en">
+<head>
+    <!--
+    """""
+    文件標頭：編碼、響應式設定、標題、meta 資訊（講義 p10）
+    Document head: encoding, viewport, title, meta information (lecture p10)
+    """""
+    -->
+    <meta charset="utf-8">
+    <!-- 手機正確顯示寬度（講義 p07）/ correct width on mobile devices (lecture p07) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Discover Tainan – Taiwan's Oldest City</title>
+
+    <!-- 給搜尋引擎的說明 / information for search engines -->
+    <meta name="description" content="Visitor guide to Tainan, the oldest city in Taiwan: history, temples, street food, events and practical information.">
+    <meta name="keywords" content="Tainan, Taiwan, travel, temples, street food, Anping, history">
+    <meta name="author" content="Team Tainan – ITW project">
+
+    <!-- 分享到社群網站時的標題和圖片（Open Graph）/ title and image when shared on social media -->
+    <meta property="og:title" content="Discover Tainan – Taiwan's Oldest City">
+    <meta property="og:description" content="Temples, forts, canals and the best street food in Taiwan.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/canal.jpg">
+
+    <!-- 分頁上的小圖示 / page icon (favicon) -->
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <!-- 第一張大圖先下載，畫面出來比較快 / download the first big photo early -->
+    <link rel="preload" href="images/canal.jpg" as="image">
+
+    <!-- 外部樣式表：螢幕用一個、列印用一個 / external style sheets: one for screen, one for print -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+
+    <!-- main.js 不加 defer：要在畫面畫出來前加上 "js" class
+         main.js without defer: it must add the "js" class before the page is drawn -->
+    <script src="js/main.js"></script>
+    <!-- defer：HTML 讀完才執行（講義 p09）/ defer: runs after the HTML is parsed (lecture p09) -->
+    <script src="js/home.js" defer></script>
+
+    <!-- 給搜尋引擎的結構化資料（講義 p10：JSON-LD）/ structured data for search engines (lecture p10) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TouristDestination",
+        "name": "Tainan",
+        "description": "The oldest city of Taiwan, known for its temples, historic forts and street food.",
+        "touristType": ["History lovers", "Food lovers", "Families"],
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 22.9997,
+            "longitude": 120.2270
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- 用鍵盤時可以直接跳到主要內容（講義 p11）/ keyboard users can skip straight to the content -->
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <!--
+    """""
+    頁首與全站導覽列（每一頁都一樣，固定在畫面上方）
+    Header with global navigation (same on every page, stays at the top)
+    """""
+    -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span>Discover <strong>Tainan</strong></span>
+            </a>
+
+            <!-- 手機版選單按鈕，由 main.js 控制 / mobile menu button, controlled by main.js -->
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+                <span class="menu-icon" aria-hidden="true"></span>
+                <span class="menu-label">Menu</span>
+            </button>
+
+            <!-- aria-current="page" 標示目前頁面 / aria-current="page" marks the current page -->
+            <nav class="main-nav" id="main-nav" aria-label="Main menu">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="content">
+
+        <!--
+        """""
+        大圖輪播：5 張照片疊在一起，home.js 每 6 秒切換一張
+        Photo slideshow: 5 stacked photos, home.js switches every 6 seconds
+        """""
+        -->
+        <section class="hero" aria-label="Photos of Tainan">
+            <!-- 第一張有 is-active，沒有 JavaScript 也看得到 / the first one is visible even without JS -->
+            <figure class="hero-slide is-active">
+                <img src="images/canal.jpg" alt="The Tainan Canal at night with lights reflected in the water">
+                <figcaption>Tainan Canal at night</figcaption>
+            </figure>
+            <figure class="hero-slide">
+                <img src="images/chihkan.jpg" alt="Chihkan Tower lit up in the evening" loading="lazy">
+                <figcaption>Chihkan Tower (Fort Provintia)</figcaption>
+            </figure>
+            <figure class="hero-slide">
+                <img src="images/mazu.jpg" alt="Red lanterns at the Grand Mazu Temple at night" loading="lazy">
+                <figcaption>Grand Mazu Temple</figcaption>
+            </figure>
+            <figure class="hero-slide">
+                <img src="images/shennong.jpg" alt="Old wooden houses with lanterns on Shennong Street" loading="lazy">
+                <figcaption>Shennong Street</figcaption>
+            </figure>
+            <figure class="hero-slide">
+                <img src="images/golden-castle.jpg" alt="Brick gate of the Eternal Golden Castle fortress" loading="lazy">
+                <figcaption>Eternal Golden Castle, Anping</figcaption>
+            </figure>
+
+            <!-- 疊在照片上的標題 / title on top of the photos -->
+            <div class="hero-text">
+                <h1>Welcome to Tainan</h1>
+                <p>Taiwan's oldest city – 400 years of history, hundreds of temples and the best street food on the island.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="sights.html">Explore the sights</a>
+                    <a class="btn btn--light" href="food.html">What to eat</a>
+                </div>
+            </div>
+
+            <!-- 小圓點由 home.js 產生 / dots are created by home.js -->
+            <div class="hero-controls" aria-label="Choose a photo"></div>
+        </section>
+
+        <!--
+        """""
+        台南簡介 + 數字看台南（Flexbox 兩欄）
+        Introduction + Tainan in numbers (two columns with flexbox)
+        """""
+        -->
+        <section class="section reveal">
+            <div class="intro">
+                <article class="intro-text">
+                    <h2>The capital of old Taiwan <span class="zh">臺南</span></h2>
+                    <p class="lead">Tainan was the political centre of Taiwan for more than two centuries. Today it is a relaxed city where Dutch forts, Qing-dynasty temples and Japanese-era buildings stand next to modern museums and busy night markets.</p>
+                    <p>Locals say that you can visit a different temple every day for a year here – and eat something new at every meal. Rent a scooter or a bike, walk the narrow lanes of the old town and take your time: Tainan is a city to be enjoyed slowly.</p>
+                    <p><a href="history.html">Read the story of Tainan →</a></p>
+                </article>
+
+                <aside class="intro-facts" aria-labelledby="numbers-title">
+                    <h2 id="numbers-title">Tainan in numbers</h2>
+                    <ul class="numbers">
+                        <li><strong>1624</strong> first fort built</li>
+                        <li><strong>1.8 M</strong> inhabitants</li>
+                        <li><strong>1,600+</strong> temples</li>
+                        <li><strong>24 °C</strong> average temp.</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <!--
+        """""
+        精選景點：卡片格線，寬度不夠會自動換行（auto-fit + minmax）
+        Highlights: card grid that wraps automatically (auto-fit + minmax)
+        """""
+        -->
+        <section class="section reveal" aria-labelledby="highlights-title">
+            <h2 class="section-title" id="highlights-title">Don't miss</h2>
+            <p class="lead">Five experiences every visitor should have in Tainan.</p>
+
+            <ul class="card-grid">
+                <li class="card">
+                    <figure class="card-img">
+                        <img src="images/chihkan-day.jpg" alt="Chihkan Tower with its red roofs" loading="lazy">
+                    </figure>
+                    <div class="card-body">
+                        <span class="tag">History</span>
+                        <h3>Chihkan Tower</h3>
+                        <p>A Dutch fort from 1653 rebuilt as a Chinese pavilion in the very centre of the city.</p>
+                        <a href="sights.html#chihkan">More about the tower</a>
+                    </div>
+                </li>
+                <li class="card">
+                    <figure class="card-img">
+                        <img src="images/tree-house.jpg" alt="Old brick walls covered with banyan tree roots" loading="lazy">
+                    </figure>
+                    <div class="card-body">
+                        <span class="tag">Anping</span>
+                        <h3>Anping Tree House</h3>
+                        <p>An old trading warehouse slowly swallowed by the roots of banyan trees.</p>
+                        <a href="sights.html#tree-house">More about Anping</a>
+                    </div>
+                </li>
+                <li class="card">
+                    <figure class="card-img">
+                        <img src="images/danzai.jpg" alt="A small bowl of danzai noodles with a shrimp on top" loading="lazy">
+                    </figure>
+                    <div class="card-body">
+                        <span class="tag">Food</span>
+                        <h3>Danzai noodles</h3>
+                        <p>Tainan's most famous snack – a small bowl of noodles with minced pork and shrimp.</p>
+                        <a href="food.html#snacks">Local snacks</a>
+                    </div>
+                </li>
+                <li class="card">
+                    <figure class="card-img">
+                        <img src="images/sicao.jpg" alt="A boat in a narrow tunnel of green mangrove trees" loading="lazy">
+                    </figure>
+                    <div class="card-body">
+                        <span class="tag">Nature</span>
+                        <h3>Sicao Green Tunnel</h3>
+                        <p>A 20-minute boat ride through a tunnel of mangrove trees in Taijiang National Park.</p>
+                        <a href="sights.html#sicao">More about nature</a>
+                    </div>
+                </li>
+                <li class="card">
+                    <figure class="card-img">
+                        <img src="images/chimei.jpg" alt="White palace-like building of the Chimei Museum" loading="lazy">
+                    </figure>
+                    <div class="card-body">
+                        <span class="tag">Museum</span>
+                        <h3>Chimei Museum</h3>
+                        <p>Western art, musical instruments and arms in a white European-style palace.</p>
+                        <a href="sights.html#chimei">More about museums</a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!--
+        """""
+        鹽水蜂炮倒數（日期放在 data-date，home.js 計算剩幾天）
+        Fireworks countdown (date in data-date, home.js counts the days)
+        """""
+        -->
+        <section class="band reveal" aria-labelledby="festival-title">
+            <div class="section intro">
+                <div class="intro-text">
+                    <h2 id="festival-title">Yanshui Beehive Fireworks</h2>
+                    <p>Every year on the night of the Lantern Festival, thousands of rockets are fired into the crowd in Yanshui district. Wear a helmet, thick clothes – and be brave!</p>
+                    <p class="countdown" id="countdown" data-date="2027-02-20T19:00:00+08:00">
+                        Next festival: <time datetime="2027-02-20">20 February 2027</time>
+                    </p>
+                    <a class="btn btn--light" href="events.html">All events</a>
+                </div>
+                <figure class="intro-facts">
+                    <img src="images/fireworks.jpg" alt="Fireworks exploding above a crowd in Yanshui" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!--
+        """""
+        最新消息 + 旅遊規劃連結
+        Latest news + trip planning links
+        """""
+        -->
+        <section class="section reveal" aria-labelledby="news-title">
+            <div class="intro">
+                <div class="intro-text">
+                    <h2 id="news-title">Latest news</h2>
+                    <ul class="news-list">
+                        <li>
+                            <time datetime="2026-11-20">20 November 2026</time>
+                            <a href="events.html#news-lights">Christmas lights return to the Tainan Canal</a>
+                        </li>
+                        <li>
+                            <time datetime="2026-11-12">12 November 2026</time>
+                            <a href="events.html#news-bus">New tourist bus line 99 connects Anping and the old town</a>
+                        </li>
+                        <li>
+                            <time datetime="2026-11-03">3 November 2026</time>
+                            <a href="events.html#news-museum">Tainan Art Museum opens a new photo exhibition</a>
+                        </li>
+                    </ul>
+                </div>
+                <aside class="intro-facts sidebar-box" aria-labelledby="plan-title">
+                    <h2 id="plan-title">Plan your visit</h2>
+                    <ul>
+                        <li><a href="contact.html#getting-here">How to get here</a></li>
+                        <li><a href="contact.html#getting-around">Getting around the city</a></li>
+                        <li><a href="contact.html#info-centres">Visitor information centres</a></li>
+                        <li><a href="contact.html#emergency">Emergency numbers</a></li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!--
+    """""
+    頁尾（每一頁都一樣）
+    Footer (same on every page)
+    """""
+    -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section>
+                <h2>Discover Tainan</h2>
+                <p>An unofficial visitor guide created as a student project for the course Internet Applications (ITW), VUT Brno.</p>
+                <!-- 時間由 main.js 填入 / time filled in by main.js -->
+                <p>Local time in Tainan: <strong id="tainan-time">–</strong></p>
+            </section>
+            <nav aria-label="Footer menu">
+                <h2>Quick links</h2>
+                <ul>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events &amp; news</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Visitor centre</h2>
+                <address>
+                    Tainan Railway Station<br>
+                    No. 4, Sec. 2, Beimen Rd.<br>
+                    North District, Tainan<br>
+                    Tel. 0800-011-765
+                </address>
+            </section>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> Team Tainan · Photos: Wikimedia Commons (see <a href="contact.html#credits">credits</a>)</p>
+        </div>
+    </footer>
+</body>
+</html>

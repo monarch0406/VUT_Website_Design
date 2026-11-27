@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<!--
+"""""
+聯絡頁：旅客服務中心、交通方式、機關營業時間、緊急電話、聯絡表單、地圖、圖片來源
+Contact page: visitor centres, transport, office hours, emergency numbers,
+contact form, map, photo credits
+"""""
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact – Discover Tainan</title>
+    <meta name="description" content="Visitor information centres, how to get to Tainan, city offices, opening hours, emergency numbers and a contact form.">
+    <meta name="author" content="Team Tainan – ITW project">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <script src="js/main.js"></script>
+    <!-- 營業狀態與表單檢查 / opening status and form validation -->
+    <script src="js/contact.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <!--
+    """""
+    頁首與全站導覽列（每一頁都一樣）
+    Header with global navigation (same on every page)
+    """""
+    -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span>Discover <strong>Tainan</strong></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+                <span class="menu-icon" aria-hidden="true"></span>
+                <span class="menu-label">Menu</span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--
+    """""
+    主要內容：CSS Grid 版面（橫幅 / 左側欄 / 右側內容）
+    Main content: CSS Grid layout (banner / left sidebar / right content)
+    """""
+    -->
+    <main id="content" class="layout">
+        <header class="page-banner page-banner--contact">
+            <h1>Contact &amp; Information</h1>
+            <p>Need help? Our visitor centres are happy to answer your questions.</p>
+        </header>
+
+        <!--
+        """""
+        左側欄：本頁導覽 + 緊急電話
+        Left column: local navigation + emergency numbers
+        """""
+        -->
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <nav class="sidebar-box local-nav" aria-labelledby="local-nav-title">
+                    <h2 id="local-nav-title">On this page</h2>
+                    <ul>
+                        <li><a href="#info-centres">Visitor centres</a></li>
+                        <li><a href="#getting-here">Getting here</a></li>
+                        <li><a href="#getting-around">Getting around</a></li>
+                        <li><a href="#offices">City offices</a></li>
+                        <li><a href="#write-us">Write to us</a></li>
+                        <li><a href="#map">Map</a></li>
+                        <li><a href="#credits">About this site</a></li>
+                    </ul>
+                </nav>
+
+                <!-- tel: 連結在手機上可以直接撥號 / tel: links can be dialled on phones -->
+                <section class="sidebar-box" id="emergency" aria-labelledby="emergency-title">
+                    <h2 id="emergency-title">Emergency numbers</h2>
+                    <dl class="fact-list">
+                        <dt>Police</dt>
+                        <dd><a href="tel:110">110</a></dd>
+                        <dt>Fire &amp; ambulance</dt>
+                        <dd><a href="tel:119">119</a></dd>
+                        <dt>Travel information (24 h)</dt>
+                        <dd><a href="tel:0800011765">0800-011-765</a></dd>
+                        <dt>Hotline for foreigners</dt>
+                        <dd><a href="tel:0800024111">0800-024-111</a></dd>
+                    </dl>
+                </section>
+            </div>
+        </aside>
+
+        <div class="content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">Contact</li>
+                </ol>
+            </nav>
+
+            <!--
+            """""
+            旅客服務中心
+            data-open / data-close 是營業時間，contact.js 用它判斷現在有沒有開
+            itemscope / itemtype / itemprop 是給搜尋引擎看的 Microdata（講義 p10）
+
+            Visitor information centres
+            data-open / data-close hold the opening hours, contact.js uses them
+            itemscope / itemtype / itemprop are Microdata for search engines (lecture p10)
+            """""
+            -->
+            <section id="info-centres">
+                <h2>Visitor information centres</h2>
+                <p>The "open now" label is calculated from the current time in Tainan.</p>
+
+                <ul class="card-grid">
+                    <li class="sidebar-box address-card" itemscope itemtype="https://schema.org/TouristInformationCenter"
+                        data-open="09:00" data-close="18:00">
+                        <h3 itemprop="name">Tainan Station Visitor Centre</h3>
+                        <address itemprop="address">
+                            Tainan Railway Station, front hall<br>
+                            No. 4, Sec. 2, Beimen Rd.<br>
+                            North District, Tainan 704
+                        </address>
+                        <p>Daily <span itemprop="openingHours" content="Mo-Su 09:00-18:00">9:00 – 18:00</span></p>
+                        <span class="open-status"></span>
+                    </li>
+                    <li class="sidebar-box address-card" itemscope itemtype="https://schema.org/TouristInformationCenter"
+                        data-open="09:00" data-close="18:00">
+                        <h3 itemprop="name">HSR Station Visitor Centre</h3>
+                        <address itemprop="address">
+                            Tainan High Speed Rail Station<br>
+                            Gueiren District, Tainan 711
+                        </address>
+                        <p>Daily <span itemprop="openingHours" content="Mo-Su 09:00-18:00">9:00 – 18:00</span></p>
+                        <span class="open-status"></span>
+                    </li>
+                    <li class="sidebar-box address-card" itemscope itemtype="https://schema.org/TouristInformationCenter"
+                        data-open="09:00" data-close="17:00">
+                        <h3 itemprop="name">Anping Visitor Centre</h3>
+                        <address itemprop="address">
+                            Next to Anping Old Fort<br>
+                            Guosheng Rd., Anping District<br>
+                            Tainan 708
+                        </address>
+                        <p>Daily <span itemprop="openingHours" content="Mo-Su 09:00-17:00">9:00 – 17:00</span></p>
+                        <span class="open-status"></span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 怎麼來台南：文繞圖 + 有編號的步驟 / getting here: floating photo + numbered steps -->
+            <section id="getting-here">
+                <h2>Getting here</h2>
+                <figure class="float-figure">
+                    <img src="images/station.jpg" alt="White colonial-style building of Tainan Railway Station" loading="lazy">
+                    <figcaption>Tainan Railway Station (1936)</figcaption>
+                </figure>
+                <p>Tainan lies in the south-west of Taiwan, about 300 km from Taipei. The easiest way from Taoyuan International Airport:</p>
+                <ol class="steps">
+                    <li>Take the airport MRT to <strong>Taoyuan HSR station</strong> (about 20 minutes).</li>
+                    <li>Take the <strong>High Speed Rail</strong> to <strong>Tainan HSR station</strong> (about 1 hour 40 minutes).</li>
+                    <li>Change to the local shuttle train to <strong>Tainan Railway Station</strong> in the city centre (about 25 minutes).</li>
+                </ol>
+                <p class="clear">Cheaper but slower: normal trains or long-distance buses from Taipei take 4 – 5 hours. The nearest big international airport is in Kaohsiung, about 45 minutes away by train.</p>
+            </section>
+
+            <!-- 市內交通：資料表格 / getting around: data table -->
+            <section id="getting-around">
+                <h2>Getting around</h2>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <caption>Transport in the city</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Transport</th>
+                                <th scope="col">Good for</th>
+                                <th scope="col">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">City bus</th>
+                                <td>Anping, museums, tourist lines</td>
+                                <td>18 NT$ per ride</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Public bike (YouBike)</th>
+                                <td>Old town, canal path</td>
+                                <td>from 10 NT$ / 30 min</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Scooter rental</th>
+                                <td>Everything – like the locals</td>
+                                <td>300 – 500 NT$ / day</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Taxi</th>
+                                <td>Late evenings, groups</td>
+                                <td>from 85 NT$</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="note">Pay buses, trains and bikes with an <strong>EasyCard</strong> – you can buy and top it up in any convenience store.</p>
+            </section>
+
+            <!-- 機關營業時間：資料表格 / city offices: data table -->
+            <section id="offices">
+                <h2>City offices</h2>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <caption>Opening hours of public institutions</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Institution</th>
+                                <th scope="col">Address</th>
+                                <th scope="col">Opening hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">City Hall – Yonghua Civic Center</th>
+                                <td>No. 6, Sec. 2, Yonghua Rd., Anping District</td>
+                                <td>Mon – Fri 8:00 – 17:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">City Hall – Minzhi Civic Center</th>
+                                <td>No. 36, Minzhi Rd., Xinying District</td>
+                                <td>Mon – Fri 8:00 – 17:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tainan Public Library</th>
+                                <td>Yongkang District</td>
+                                <td>Tue – Sun 8:30 – 21:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Citizen hotline 1999</th>
+                                <td>Phone only</td>
+                                <td>24 hours</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="note">Opening hours are only approximate – please check them before your visit. Offices are closed on public holidays.</p>
+            </section>
+
+            <!--
+            """""
+            聯絡表單（示範用，不會真的寄出）
+            novalidate：關掉瀏覽器內建的檢查，改用 contact.js 顯示自己的錯誤訊息
+            每個欄位都有 <label>，錯誤訊息用 aria-describedby 連到欄位（無障礙）
+
+            Contact form (demo, nothing is really sent)
+            novalidate: turns off the browser's own checks, contact.js shows custom messages
+            every field has a <label>, errors are linked with aria-describedby (accessibility)
+            """""
+            -->
+            <section id="write-us" aria-labelledby="write-us-title">
+                <h2 id="write-us-title">Write to us</h2>
+                <p>Do you have a question about your trip? Send us a message. (This is a demo form – messages are not really sent.)</p>
+
+                <form class="contact-form" id="contact-form" action="#" method="post" novalidate>
+                    <div class="form-row">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required
+                               aria-describedby="name-error">
+                        <p class="error-msg" id="name-error" hidden></p>
+                    </div>
+                    <div class="form-row">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required
+                               aria-describedby="email-error">
+                        <p class="error-msg" id="email-error" hidden></p>
+                    </div>
+                    <div class="form-row">
+                        <label for="topic">Topic</label>
+                        <select id="topic" name="topic">
+                            <option>Sights and tours</option>
+                            <option>Food and restaurants</option>
+                            <option>Accommodation</option>
+                            <option>Events</option>
+                            <option>Something else</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required
+                                  aria-describedby="message-error"></textarea>
+                        <p class="error-msg" id="message-error" hidden></p>
+                    </div>
+                    <div>
+                        <button class="btn" type="submit">Send message</button>
+                    </div>
+                    <!-- 送出成功的訊息 / success message -->
+                    <p class="form-success" id="form-success" role="status" hidden></p>
+                </form>
+            </section>
+
+            <!-- Google 地圖：loading="lazy" 捲到這裡才載入（講義 p10）/ map loads only when scrolled to -->
+            <section id="map">
+                <h2>Map</h2>
+                <iframe class="map-frame" title="Map of Tainan city centre"
+                        src="https://www.google.com/maps?q=Tainan+Railway+Station&amp;z=13&amp;output=embed"
+                        loading="lazy"></iframe>
+            </section>
+
+            <!-- 關於本站與圖片來源（照片授權規定要標示出處）/ about the site and photo credits (required by the licences) -->
+            <section id="credits">
+                <h2>About this site</h2>
+                <p>Discover Tainan is an imaginary city presentation created by our team for the Internet Applications (ITW) course at the Faculty of Information Technology, Brno University of Technology. No templates or CSS frameworks were used.</p>
+                <h3>Photo credits</h3>
+                <p class="credits">All photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> and are used under their free licences (mostly CC BY-SA). Authors are listed on each file page:
+                    <a href="https://commons.wikimedia.org/wiki/File:Tainan_canal_skyline.jpg">canal</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Chihkan_Tower_night.JPG">Chihkan Tower at night</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Tainan_Taiwan_Fort-Provintia-01.jpg">Fort Provintia</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Anping_Tree_House,_Tainan_(Taiwan).jpg">Anping Tree House</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Exterior_of_Tainan_Confucius_Temple_in_November_2017.jpg">Confucius Temple</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Shennong_Street,_Tainan_-_TainanShennong5495.jpg">Shennong Street</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Chimei_Museum_20190210_(cropped).jpg">Chimei Museum</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Tainan_Grand_Mazu_Temple_at_night_20230514_204244.jpg">Grand Mazu Temple</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Anping_Taiwan_Eternal-Golden-Castle-01.jpg">Eternal Golden Castle</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Hayashi_Department_Store_20141011.jpg">Hayashi Department Store</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E8%8D%89%E7%B6%A0%E8%89%B2%E9%9A%A7%E9%81%93_Sicao_Green_Tunnel_-_panoramio_(3).jpg">Sicao Green Tunnel</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:DuSiaoYue_danzai_noodle_by_Prince_Roy_in_Tainan,_Taiwan.jpg">danzai noodles</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Coffin_bread_-_Tainan,_Taiwan_(2017).jpg">coffin bread</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:16-%E5%8F%B0%E5%8D%97%E6%97%A9%E9%A4%90%E5%9C%8B%E8%8F%AF%E8%A1%97%E9%98%BF%E6%9D%91%E7%89%9B%E8%82%89%E6%B9%AF%EF%BC%8C%E5%8F%B0%E5%8D%97%E7%9C%9F%E5%A5%BD_(29484622036).jpg">beef soup</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Koxinga_Ancestral_Shrine,_Tainan_2017-12-31.jpg">Koxinga Shrine</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Tainan_Taiwan_TRA-Tainan-Station-01.jpg">Tainan Station</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Yuejin_Lantern_Festival,_Yanshui,_Tainan_(Taiwan).jpg">Yuejin Lantern Festival</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Yanshui_Beehive_Fireworks_Festival.jpg">Yanshui fireworks</a>,
+                    <a href="https://commons.wikimedia.org/wiki/File:Tainan_Art_Museum_Building_2.jpg">Tainan Art Museum</a>.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <!--
+    """""
+    頁尾（每一頁都一樣）
+    Footer (same on every page)
+    """""
+    -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section>
+                <h2>Discover Tainan</h2>
+                <p>An unofficial visitor guide created as a student project for the course Internet Applications (ITW), VUT Brno.</p>
+                <p>Local time in Tainan: <strong id="tainan-time">–</strong></p>
+            </section>
+            <nav aria-label="Footer menu">
+                <h2>Quick links</h2>
+                <ul>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events &amp; news</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Visitor centre</h2>
+                <address>
+                    Tainan Railway Station<br>
+                    No. 4, Sec. 2, Beimen Rd.<br>
+                    North District, Tainan<br>
+                    Tel. 0800-011-765
+                </address>
+            </section>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> Team Tainan · Photos: Wikimedia Commons (see <a href="contact.html#credits">credits</a>)</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/*
+"""""
+Discover Tainan 列印用樣式表
+Discover Tainan – print stylesheet
+
+HTML 用 media="print" 連結，所以只有列印（或預覽列印）時才會套用（講義 p08）
+Linked with media="print", so it is used only when the page is printed (lecture p08)
+"""""
+*/
+
+/* 紙張大小與邊界 / paper size and margins */
+@page {
+    size: A4;
+    margin: 2cm;
+}
+
+/* 黑字白底，省墨水也比較好讀 / black on white – saves ink and is easy to read */
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11pt;
+    color: black;
+    background: white;
+}
+
+/*
+"""""
+隱藏紙本上沒有用的部分（選單、按鈕、表單、地圖…）
+Hide parts that make no sense on paper (menu, buttons, form, map …)
+"""""
+*/
+.site-header,
+.sidebar,
+.site-footer,
+.skip-link,
+.back-to-top,
+.hero-controls,
+.hero-actions,
+.filter-bar,
+.contact-form,
+.map-frame,
+.calendar-head button {
+    display: none !important;
+}
+
+/* 取消兩欄版面，內容從上往下印 / no columns, content printed top to bottom */
+.layout {
+    display: block;
+    padding: 0;
+}
+
+/* 拿掉背景照片 / remove background photos */
+.page-banner,
+.hero {
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    background: none !important;
+    box-shadow: none;
+    color: black;
+}
+
+.page-banner h1,
+.hero-text h1 {
+    color: black;
+    text-shadow: none;
+}
+
+.hero-slide {
+    display: none;
+}
+
+.hero-text {
+    position: static;
+    background: none;
+    color: black;
+}
+
+/* 陰影印不出來，改成細框線 / shadows do not print, use thin borders instead */
+.card,
+.person,
+.sidebar-box,
+.calendar,
+.event-list li {
+    box-shadow: none;
+    border: 1px solid #999;
+}
+
+/* 區塊不要被切到兩頁（講義 p08：break-inside）
+   blocks should not be split across two pages (lecture p08) */
+section,
+.card,
+.person,
+.timeline li {
+    break-inside: avoid;
+}
+
+h2 {
+    break-after: avoid;          /* 標題不要單獨留在頁尾 / no heading alone at page end */
+}
+
+/* 外部連結印出網址 / print the address of external links */
+.content a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+}
+
+img {
+    max-width: 60% !important;
+}

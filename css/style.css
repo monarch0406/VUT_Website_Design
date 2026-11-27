@@ -1,0 +1,1554 @@
+/*
+"""""
+Discover Tainan 主要樣式表（所有頁面共用）
+Discover Tainan – main stylesheet (shared by all pages)
+
+目錄 / Contents
+1.  變數與基本重設            Variables & basic reset
+2.  文字與連結                Typography & links
+3.  無障礙輔助                Accessibility helpers
+4.  頁首與全站導覽列           Header & global navigation (flexbox)
+5.  頁面版型（CSS Grid）       Page layout – CSS Grid with named areas
+6.  共用元件                  Common components (buttons, cards …)
+7.  首頁                      Home page
+8.  歷史頁                    History page
+9.  景點頁                    Sights page
+10. 美食頁                    Food page
+11. 活動頁（行事曆）           Events page (calendar)
+12. 聯絡頁                    Contact page
+13. 頁尾                      Footer
+14. 動畫                      Animations (@keyframes)
+15. 媒體查詢（行動優先）        Media queries – mobile first
+"""""
+*/
+
+
+/*
+"""""
+1. 變數與基本重設
+   Variables & basic reset
+"""""
+*/
+
+/* CSS 變數：統一管理顏色、字型，改一個地方全站都會變
+   CSS variables: change one value and the whole site changes */
+:root {
+    --c-red: #a8322d;          /* 廟宇朱紅 / temple vermilion */
+    --c-red-dark: #6f1d19;     /* 深紅（頁首）/ dark red (header) */
+    --c-gold: #e0b54a;         /* 金色強調 / gold accent */
+    --c-cream: #faf6ef;        /* 頁面背景 / page background */
+    --c-paper: #ffffff;        /* 卡片背景 / card background */
+    --c-ink: #2b2420;          /* 主要文字 / main text */
+    --c-muted: #6b5f57;        /* 次要文字 / secondary text */
+    --c-line: #e6dccd;         /* 分隔線 / dividing lines */
+
+    --font-body: "Segoe UI", "Noto Sans TC", Arial, sans-serif;
+    --font-head: Georgia, "Noto Serif TC", "Times New Roman", serif;
+
+    --header-h: 64px;          /* 頁首高度 / header height */
+    --radius: 10px;            /* 圓角 / rounded corners */
+    --shadow: 0 4px 14px rgba(43, 36, 32, 0.12);
+    --max-width: 1200px;       /* 內容最大寬度 / max content width */
+}
+
+/* padding 和 border 算在寬度裡面（講義 p07：box-sizing）
+   padding and border are included in the width (lecture p07) */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;   /* 點錨點時平滑捲動 / smooth scrolling to anchors */
+    /* 錨點不會被固定的頁首擋住 / anchors are not hidden under the sticky header */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--c-ink);
+    background: var(--c-cream);
+}
+
+/* 圖片不會超出容器（響應式）/ images never overflow their container (responsive) */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* hidden 屬性一定要能隱藏元素，就算元素設定了 display: flex
+   the hidden attribute must always win over display: flex/grid */
+[hidden] {
+    display: none !important;
+}
+
+
+/*
+"""""
+2. 文字與連結
+   Typography & links
+"""""
+*/
+h1, h2, h3, h4 {
+    font-family: var(--font-head);
+    line-height: 1.25;
+    color: var(--c-red-dark);
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+
+a {
+    color: var(--c-red);
+}
+
+a:hover,
+a:focus {
+    color: var(--c-red-dark);
+}
+
+/* 用鍵盤操作時顯示明顯的外框 / clear outline for keyboard users */
+:focus-visible {
+    outline: 3px solid var(--c-gold);
+    outline-offset: 2px;
+}
+
+.lead {                        /* 引言段落 / introduction paragraph */
+    font-size: 1.15rem;
+    color: var(--c-muted);
+}
+
+.zh {                          /* 英文旁邊的中文名稱 / Chinese names next to English ones */
+    color: var(--c-muted);
+    font-weight: normal;
+}
+
+
+/*
+"""""
+3. 無障礙輔助
+   Accessibility helpers
+"""""
+*/
+
+/* 畫面上看不到，但螢幕閱讀器會唸（講義 p11）
+   hidden on screen, still read by screen readers (lecture p11) */
+.sr-only {
+    position: absolute;
+    top: -500px;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* 「跳到主要內容」連結：只有用鍵盤 Tab 到它時才出現
+   "skip to content" link – visible only when focused by keyboard */
+.skip-link {
+    position: absolute;
+    top: -500px;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.5rem 1rem;
+    background: var(--c-gold);
+    color: var(--c-ink);
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    top: 0.5rem;
+}
+
+
+/*
+"""""
+4. 頁首與全站導覽列
+   Header & global navigation
+"""""
+*/
+
+/* 頁首固定在畫面最上方（作業要求：fixed header）
+   the header always stays at the top (assignment: fixed header) */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--c-red-dark);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* 用 Flexbox 讓 logo 在左、選單在右
+   flexbox: logo on the left, menu on the right */
+.header-inner {
+    max-width: var(--max-width);
+    min-height: var(--header-h);
+    margin: auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+}
+
+.logo:hover,
+.logo:focus {
+    color: #fff;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.logo strong {
+    color: var(--c-gold);
+}
+
+/* 手機版的「選單」按鈕，只有 JavaScript 能執行時才顯示（見 .js）
+   mobile "Menu" button – shown only when JavaScript runs (see .js) */
+.menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* 只用 CSS 畫出三條線的「漢堡」圖示
+   "hamburger" icon drawn with CSS only */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #fff;
+    transition: transform 0.3s ease;
+}
+
+.menu-icon {
+    position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-icon::before { top: -6px; }
+.menu-icon::after  { top: 6px; }
+
+/* 選單打開時，三條線變成 X / when the menu is open the lines become an X */
+.menu-toggle[aria-expanded="true"] .menu-icon {
+    background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.main-nav {
+    flex-basis: 100%;          /* 手機版選單佔一整行 / full row on mobile */
+}
+
+/* 用上下文選擇器，不用幫每個 li 加 class（講義 p06）
+   context selectors instead of many classes (lecture p06) */
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0.8rem;
+    display: flex;
+    flex-direction: column;    /* 手機版：直的排 / mobile: vertical */
+}
+
+.main-nav a {
+    display: block;
+    padding: 0.55rem 0.8rem;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+/* 目前所在的頁面用金色標示 / the current page is highlighted in gold */
+.main-nav a[aria-current="page"] {
+    background: var(--c-gold);
+    color: var(--c-ink);
+    font-weight: bold;
+}
+
+/* 有 JavaScript 時，手機選單先收起來，按按鈕才打開
+   with JavaScript the mobile menu is collapsed until the button is pressed */
+.js .menu-toggle {
+    display: inline-flex;
+}
+
+.js .main-nav {
+    display: none;
+}
+
+.js .main-nav.is-open {
+    display: block;
+}
+
+
+/*
+"""""
+5. 頁面版型 – CSS Grid（多欄版面）
+   Page layout – CSS Grid (multi-column layout)
+"""""
+*/
+
+/* 行動優先：手機版只有一欄，區塊上下排列（講義 p07）
+   mobile first: one column, blocks under each other (lecture p07) */
+.layout {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 1.5rem 1rem 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "banner"
+        "sidebar"
+        "content";
+    gap: 2rem;
+}
+
+/* 每個區塊放到對應的格子 / every block goes into its named area */
+.page-banner { grid-area: banner; }
+.sidebar     { grid-area: sidebar; }
+.content     { grid-area: content; min-width: 0; }
+
+/* 每頁上方的大圖橫幅 / photo banner at the top of each page */
+.page-banner {
+    min-height: 220px;
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;   /* 文字放在底部 / text at the bottom */
+    color: #fff;
+    background-color: var(--c-red-dark);
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--shadow);
+}
+
+.page-banner h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.page-banner p {
+    margin: 0.3rem 0 0;
+    max-width: 40rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* 每一頁用不同照片（漸層讓白字比較清楚）
+   a different photo for every page (the gradient keeps white text readable) */
+.page-banner--history { background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.6)), url("../images/chihkan-day.jpg"); }
+.page-banner--sights  { background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.6)), url("../images/golden-castle.jpg"); }
+.page-banner--food    { background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.6)), url("../images/shennong.jpg"); }
+.page-banner--events  { background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.6)), url("../images/lantern.jpg"); }
+.page-banner--contact { background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.6)), url("../images/canal.jpg"); }
+
+/* 左側欄的白色方塊 / white boxes in the sidebar */
+.sidebar-box {
+    margin-bottom: 1.5rem;
+    padding: 1.2rem;
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: var(--shadow);
+}
+
+.sidebar-box h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+}
+
+/* 本頁導覽（區域導覽，講義 p11）/ "on this page" local navigation (lecture p11) */
+.local-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.local-nav li + li {           /* 兩個項目之間加分隔線 / line between items */
+    border-top: 1px solid var(--c-line);
+}
+
+.local-nav a {
+    display: block;
+    padding: 0.5rem 0.2rem;
+    text-decoration: none;
+    color: var(--c-ink);
+    transition: padding-left 0.2s ease, color 0.2s ease;
+}
+
+.local-nav a:hover,
+.local-nav a:focus {
+    padding-left: 0.6rem;      /* 滑過時往右移一點 / slides a bit to the right */
+    color: var(--c-red);
+}
+
+/* 定義清單（小知識、片語…）/ definition lists (quick facts, phrases …) */
+.fact-list {
+    margin: 0;
+}
+
+.fact-list dt {
+    font-weight: bold;
+    color: var(--c-red-dark);
+}
+
+.fact-list dd {
+    margin: 0 0 0.6rem;
+}
+
+/* 內容區的每個 section / sections of the main content */
+.content > section {
+    margin-bottom: 3rem;
+}
+
+.content > section > h2:first-child {
+    margin-top: 0;
+    padding-bottom: 0.3rem;
+    border-bottom: 3px solid var(--c-gold);
+}
+
+/* 麵包屑：讓使用者知道自己在哪裡（講義 p11）
+   breadcrumb – "you are here" (lecture p11: creating context) */
+.breadcrumb ol {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--c-muted);
+}
+
+.breadcrumb li + li::before {
+    content: "›";
+    margin: 0 0.5rem;
+}
+
+
+/*
+"""""
+6. 共用元件
+   Common components
+"""""
+*/
+
+/* 置中的內容區塊（首頁用）/ centered content block (home page) */
+.section {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 3rem 1rem;
+}
+
+.section-title {
+    text-align: center;
+    margin-top: 0;
+}
+
+.section-title + .lead {
+    max-width: 45rem;
+    margin: -0.5rem auto 2rem;
+    text-align: center;
+}
+
+/* 按鈕 / buttons */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--c-red);
+    border-radius: 999px;
+    background: var(--c-red);
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover,
+.btn:focus {
+    background: var(--c-red-dark);
+    color: #fff;
+    transform: translateY(-2px);   /* 滑過時往上浮 / lifts up on hover */
+}
+
+.btn--light {                      /* 透明白框按鈕 / transparent white button */
+    border-color: #fff;
+    background: transparent;
+    color: #fff;
+}
+
+.btn--light:hover,
+.btn--light:focus {
+    background: #fff;
+    color: var(--c-red-dark);
+}
+
+/* 不用媒體查詢的響應式格線：寬度不夠時自動換行（講義 p07）
+   responsive grid without media queries: wraps automatically (lecture p07) */
+.card-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+/* 卡片 / cards */
+.card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(43, 36, 32, 0.2);
+}
+
+.card-img {
+    margin: 0;
+    overflow: hidden;              /* 放大的照片不會超出 / zoomed photo stays inside */
+}
+
+/* filter + transform + transition（講義 p08）
+   滑鼠移上去時照片變鮮豔並放大 / the photo gets brighter and zooms in on hover */
+.card-img img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(0.85) brightness(0.95);
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.card:hover .card-img img {
+    transform: scale(1.06);
+    filter: none;
+}
+
+.card-body {
+    flex-grow: 1;
+    padding: 1rem 1.2rem 1.2rem;
+}
+
+.card-body h3 {
+    margin: 0 0 0.4rem;
+}
+
+.card-body p {
+    margin: 0 0 0.6rem;
+}
+
+/* 小標籤 / small tags */
+.tag {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--c-cream);
+    border: 1px solid var(--c-line);
+    font-size: 0.8rem;
+    color: var(--c-muted);
+}
+
+/* 提示框 / note box */
+.note {
+    padding: 0.8rem 1rem;
+    border-left: 4px solid var(--c-gold);
+    background: #fff8e6;
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* 文繞圖的圖片（float，講義 p06）
+   floating figure, text flows around it (lecture p06: floats) */
+.float-figure {
+    margin: 0 0 1rem;
+}
+
+.float-figure img {
+    border-radius: var(--radius);
+}
+
+.float-figure figcaption {
+    font-size: 0.85rem;
+    color: var(--c-muted);
+}
+
+.clear {                           /* 結束文繞圖 / stop the text wrapping */
+    clear: both;
+}
+
+/* 表格只拿來放「資料」，不拿來排版
+   tables are used only for tabular DATA, never for layout */
+.table-wrap {
+    overflow-x: auto;              /* 手機上可以左右滑 / scrolls sideways on phones */
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--c-paper);
+    box-shadow: var(--shadow);
+}
+
+.data-table caption {
+    padding: 0.5rem;
+    font-weight: bold;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+}
+
+.data-table thead th {
+    background: var(--c-red-dark);
+    color: #fff;
+}
+
+.data-table tbody tr:nth-child(even) {   /* 斑馬紋 / zebra stripes */
+    background: var(--c-cream);
+}
+
+/* 有編號圓圈的步驟清單（用 CSS counter）
+   numbered steps with circles (CSS counter) */
+.steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+}
+
+.steps li {
+    position: relative;
+    margin-bottom: 1rem;
+    padding-left: 3rem;
+}
+
+.steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-gold);
+    font-weight: bold;
+}
+
+
+/*
+"""""
+7. 首頁
+   Home page
+"""""
+*/
+
+/* 首頁大圖輪播 / hero photo slideshow */
+.hero {
+    position: relative;
+    height: 75vh;
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--c-ink);
+    color: #fff;
+}
+
+/* 所有照片疊在一起，只有 .is-active 那張看得到
+   slides are stacked, only the .is-active one is visible */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease;   /* 淡入淡出 / cross-fade */
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;               /* 照片填滿不變形 / fill without distortion */
+    object-position: center 30%;
+}
+
+.hero-slide.is-active img {
+    animation: kenburns 9s ease-out both;   /* 慢慢放大 / slow zoom */
+}
+
+/* 照片說明 / photo caption */
+.hero-slide figcaption {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    z-index: 2;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    font-size: 0.85rem;
+}
+
+/* 疊在照片上的標題和按鈕 / title and buttons on top of the photos */
+.hero-text {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.55));
+}
+
+.hero-text h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.4rem, 7vw, 4.5rem);
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+    animation: fadeUp 1s ease both;
+}
+
+.hero-text p {
+    max-width: 36rem;
+    font-size: 1.2rem;
+    animation: fadeUp 1s 0.3s ease both;   /* 延遲 0.3 秒出現 / appears 0.3 s later */
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    animation: fadeUp 1s 0.6s ease both;
+}
+
+/* 輪播下方的小圓點 / dots under the slideshow */
+.hero-controls {
+    position: absolute;
+    left: 50%;
+    bottom: 1.2rem;
+    z-index: 3;
+    transform: translateX(-50%);   /* 水平置中 / horizontal centering */
+    display: flex;
+    gap: 0.5rem;
+}
+
+.hero-controls button {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hero-controls button[aria-current="true"] {
+    background: #fff;
+}
+
+/* 文字和側邊資訊並排（flexbox，寬度不夠會自動換行）
+   text and facts side by side (flexbox, wraps when narrow) */
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.intro-text {
+    flex: 2 1 400px;   /* 佔 2 份 / takes 2 parts */
+}
+
+.intro-facts {
+    flex: 1 1 260px;   /* 佔 1 份 / takes 1 part */
+}
+
+/* 「數字看台南」/ "Tainan in numbers" */
+.numbers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.numbers li {
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.numbers strong {
+    display: block;
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    color: var(--c-red);
+}
+
+/* 深紅色的整條區塊 / full-width dark red band */
+.band {
+    background: var(--c-red-dark);
+    color: #fff;
+}
+
+.band h2 {
+    color: var(--c-gold);
+}
+
+.countdown {
+    font-size: 1.3rem;
+}
+
+.countdown strong {
+    font-family: var(--font-head);
+    font-size: 2.4rem;
+    color: var(--c-gold);
+}
+
+/* 首頁最新消息 / latest news on the home page */
+.news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.news-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--c-line);
+}
+
+.news-list time {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--c-muted);
+}
+
+
+/*
+"""""
+8. 歷史頁
+   History page
+"""""
+*/
+
+/* 報紙一樣的多欄文字（講義 p08：column-count）
+   newspaper-like multi-column text (lecture p08: column-count) */
+.columns-text {
+    column-count: 1;
+    column-gap: 2.5rem;
+    column-rule: 1px solid var(--c-line);
+}
+
+.columns-text p {
+    margin-top: 0;
+    break-inside: avoid;          /* 段落不要被切成兩欄 / do not split a paragraph */
+}
+
+/* 年表：左邊一條金線 / timeline with a gold line on the left */
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 3px solid var(--c-gold);
+}
+
+.timeline li {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+/* 線上的圓點（用 ::before 畫出來）/ round marker on the line (drawn with ::before) */
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 9px);
+    top: 0.35rem;
+    width: 15px;
+    height: 15px;
+    border: 3px solid var(--c-gold);
+    border-radius: 50%;
+    background: var(--c-red);
+}
+
+.timeline time {
+    font-family: var(--font-head);
+    font-weight: bold;
+    color: var(--c-red);
+}
+
+.timeline h3 {
+    margin: 0.1rem 0 0.3rem;
+}
+
+.timeline p {
+    margin: 0;
+}
+
+/* 名人卡片 / famous people cards */
+.person {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.2rem;
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: var(--shadow);
+}
+
+/* 圓形頭像（名字縮寫）/ round avatar with initials */
+.person-initials {
+    flex: 0 0 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-red);
+    color: #fff;
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+}
+
+.person h3 {
+    margin: 0 0 0.2rem;
+}
+
+.person p {
+    margin: 0;
+}
+
+.person .years {
+    font-size: 0.9rem;
+    color: var(--c-muted);
+}
+
+
+/*
+"""""
+9. 景點頁
+   Sights page
+"""""
+*/
+
+/* 分類篩選按鈕 / category filter buttons */
+.filter-bar {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-bar button {
+    padding: 0.4rem 1rem;
+    border: 2px solid var(--c-red);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--c-red);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-bar button:hover,
+.filter-bar button[aria-pressed="true"] {   /* 被選中的分類 / selected category */
+    background: var(--c-red);
+    color: #fff;
+}
+
+/* 照片本身是按鈕，點了會放大 / the photo is a button that opens the lightbox */
+.card-img button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.card-meta {                         /* 地點和開放時間 / place and opening hours */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--c-muted);
+}
+
+/* 用 <dialog> 元素做的放大圖片視窗（講義 p09）
+   lightbox made with the <dialog> element (lecture p09) */
+.lightbox {
+    max-width: min(92vw, 1000px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--c-ink);
+    color: #fff;
+}
+
+.lightbox::backdrop {                /* 視窗後面的暗色背景 / dark background behind */
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.lightbox img {
+    max-height: 75vh;
+    width: 100%;
+    object-fit: contain;
+}
+
+.lightbox p {
+    margin: 0;
+    padding: 0.8rem 3.5rem 0.8rem 1rem;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+
+/*
+"""""
+10. 美食頁（主要用共用元件：卡片、表格、文繞圖）
+    Food page (mostly uses common components: cards, table, float)
+"""""
+*/
+.market-days {                       /* 夜市營業日 / night market days */
+    font-weight: bold;
+    color: var(--c-red);
+}
+
+
+/*
+"""""
+11. 活動頁 – 行事曆
+    Events page – calendar
+"""""
+*/
+.calendar {
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: var(--shadow);
+}
+
+/* 月份標題和左右箭頭 / month title and arrows */
+.calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+}
+
+.calendar-head h3 {
+    margin: 0;
+}
+
+.calendar-head button {
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--c-cream);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.calendar-head button:hover {
+    background: var(--c-gold);
+}
+
+/* 7 欄 = 一週 7 天（CSS Grid）/ 7 columns = 7 days of the week */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-grid .weekday {            /* 星期幾 / day names */
+    padding: 0.3rem 0;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--c-muted);
+}
+
+.calendar-grid .day {                /* 每一天的按鈕 / button for each day */
+    position: relative;
+    min-height: 3rem;
+    border: 1px solid var(--c-line);
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.calendar-grid .day:hover {
+    border-color: var(--c-red);
+}
+
+.calendar-grid .day.has-event {      /* 有活動的日子 / days with events */
+    background: #fff1d6;
+    font-weight: bold;
+}
+
+/* 有活動的日子下面加一個小紅點 / small red dot under days with events */
+.calendar-grid .day.has-event::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-red);
+    transform: translateX(-50%);
+}
+
+.calendar-grid .day.is-today {       /* 今天 / today */
+    outline: 2px solid var(--c-gold);
+}
+
+.calendar-grid .day[aria-pressed="true"] {   /* 被點選的日子 / selected day */
+    background: var(--c-red);
+    color: #fff;
+}
+
+#day-events {
+    margin-top: 1.5rem;
+}
+
+/* 活動清單 / list of events */
+.event-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.event-list li {
+    margin-bottom: 0.8rem;
+    padding: 0.8rem 1rem;
+    border-left: 4px solid var(--c-red);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--c-paper);
+    box-shadow: var(--shadow);
+}
+
+.event-list h4 {
+    margin: 0;
+}
+
+.event-list p {
+    margin: 0.2rem 0 0;
+}
+
+.event-date {
+    font-size: 0.85rem;
+    color: var(--c-muted);
+}
+
+/* 新聞：手機一欄，平板以上圖片在左（見媒體查詢）
+   news: one column on phones, photo on the left on tablets (see media queries) */
+.news-article {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--c-line);
+}
+
+.news-article img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.news-article h3 {
+    margin: 0.2rem 0;
+}
+
+
+/*
+"""""
+12. 聯絡頁
+    Contact page
+"""""
+*/
+.address-card address {
+    font-style: normal;              /* address 預設是斜體 / address is italic by default */
+}
+
+/* 「營業中 / 已關閉」標籤 / "open now / closed" label */
+.open-status {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.open-status.is-open {
+    background: #dff3e3;
+    color: #1d6b32;
+}
+
+.open-status.is-closed {
+    background: #f8dede;
+    color: #8a1f1f;
+}
+
+/* 聯絡表單 / contact form */
+.contact-form {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: var(--shadow);
+}
+
+.form-row label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #b9ab99;
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* 填錯的欄位變紅色 / invalid fields turn red */
+.form-row input[aria-invalid="true"],
+.form-row textarea[aria-invalid="true"] {
+    border-color: #b00020;
+    background: #fff5f5;
+}
+
+.error-msg {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: #b00020;
+}
+
+.form-success {
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: #dff3e3;
+    color: #1d6b32;
+}
+
+/* Google 地圖 / Google map */
+.map-frame {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.credits {                           /* 圖片來源 / photo credits */
+    font-size: 0.85rem;
+    color: var(--c-muted);
+}
+
+
+/*
+"""""
+13. 頁尾（每一頁都一樣）
+    Footer (same on every page)
+"""""
+*/
+.site-footer {
+    background: var(--c-ink);
+    color: #d9cfc4;
+}
+
+/* 手機一欄，平板以上三欄（見媒體查詢）
+   one column on phones, three columns on tablets (see media queries) */
+.footer-inner {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 2.5rem 1rem 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.site-footer h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: var(--c-gold);
+}
+
+.site-footer a {
+    color: #fff;
+}
+
+.site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-footer li {
+    margin-bottom: 0.3rem;
+}
+
+.site-footer address {
+    font-style: normal;
+}
+
+.footer-bottom {
+    grid-column: 1 / -1;             /* 橫跨所有欄 / spans all columns */
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* 「回到頂端」按鈕（由 main.js 產生）/ "back to top" button (created by main.js) */
+.back-to-top {
+    position: fixed;                 /* 固定在右下角 / fixed in the bottom right corner */
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 90;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--c-red);
+    color: #fff;
+    font-size: 1.3rem;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+
+/*
+"""""
+14. 動畫（講義 p08：@keyframes）
+    Animations (lecture p08: @keyframes)
+"""""
+*/
+
+/* 由下往上淡入 / fade in from below */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 首頁照片慢慢放大 / slow zoom of the hero photo */
+@keyframes kenburns {
+    from { transform: scale(1); }
+    to   { transform: scale(1.08); }
+}
+
+/* 捲動到才出現的區塊（main.js 會加上 .is-visible；沒有 JS 時全部直接顯示）
+   blocks revealed while scrolling (main.js adds .is-visible; without JS all stay visible) */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* 尊重「減少動態效果」的使用者設定（講義 p08：prefers-reduced-motion）
+   respect users who do not want animations (lecture p08) */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/*
+"""""
+15. 媒體查詢 – 行動優先（講義 p07 斷點：576 / 768 / 992 / 1200）
+    Media queries – mobile first (lecture p07 breakpoints)
+"""""
+*/
+
+/* 小螢幕（手機橫放）以上 / small devices (landscape phones) and up */
+@media only screen and (min-width: 576px) {
+    .numbers {
+        grid-template-columns: repeat(4, 1fr);   /* 數字變成一排 4 個 / 4 in a row */
+    }
+
+    .float-figure {
+        float: right;                /* 圖片靠右，文字繞過去 / photo right, text flows around */
+        width: 45%;
+        margin: 0 0 1rem 1.5rem;
+    }
+}
+
+/* 平板以上：側欄出現在內容左邊（兩欄版面）
+   tablets and up: sidebar next to the content (two-column layout) */
+@media only screen and (min-width: 768px) {
+    .layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+        grid-template-areas:
+            "banner  banner"
+            "sidebar content";
+    }
+
+    .sidebar-inner {                 /* 側欄跟著捲動 / sidebar sticks while scrolling */
+        position: sticky;
+        top: calc(var(--header-h) + 1rem);
+    }
+
+    .columns-text {
+        column-count: 2;             /* 文字變兩欄 / text in two columns */
+    }
+
+    .news-article {
+        grid-template-columns: 220px 1fr;   /* 圖片在左、文字在右 / photo left, text right */
+    }
+
+    .footer-inner {
+        grid-template-columns: 2fr 1fr 1fr; /* 頁尾三欄 / footer in three columns */
+    }
+
+    .page-banner {
+        min-height: 300px;
+    }
+}
+
+/* 大螢幕：選單全部顯示在頁首，不需要「選單」按鈕
+   large devices: the whole menu is in the header, no "Menu" button */
+@media only screen and (min-width: 992px) {
+    .js .menu-toggle {
+        display: none;
+    }
+
+    .main-nav,
+    .js .main-nav {
+        display: block;
+        flex-basis: auto;
+    }
+
+    .main-nav ul {
+        flex-direction: row;         /* 橫的排 / horizontal */
+        gap: 0.2rem;
+        padding: 0;
+    }
+
+    .main-nav a {
+        padding: 0.45rem 0.75rem;
+    }
+}
+
+/* 超大螢幕：側欄寬一點 / extra large devices: wider sidebar */
+@media only screen and (min-width: 1200px) {
+    .layout {
+        grid-template-columns: 280px minmax(0, 1fr);
+    }
+}

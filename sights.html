@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<!--
+"""""
+景點頁：可依分類篩選的景點卡片、點照片放大、一日遊路線
+Sights page: sight cards with a category filter, photo lightbox, one-day route
+"""""
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sights – Discover Tainan</title>
+    <meta name="description" content="The best sights of Tainan: forts, temples, museums and nature. Filter by category and see opening hours.">
+    <meta name="author" content="Team Tainan – ITW project">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <script src="js/main.js"></script>
+    <!-- 篩選和放大照片的程式 / filter and lightbox script -->
+    <script src="js/sights.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <!--
+    """""
+    頁首與全站導覽列（每一頁都一樣）
+    Header with global navigation (same on every page)
+    """""
+    -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span>Discover <strong>Tainan</strong></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+                <span class="menu-icon" aria-hidden="true"></span>
+                <span class="menu-label">Menu</span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html" aria-current="page">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--
+    """""
+    主要內容：CSS Grid 版面（橫幅 / 左側欄 / 右側內容）
+    Main content: CSS Grid layout (banner / left sidebar / right content)
+    """""
+    -->
+    <main id="content" class="layout">
+        <header class="page-banner page-banner--sights">
+            <h1>Sights</h1>
+            <p>Forts, temples, museums and mangrove forests – all within an hour of the city centre.</p>
+        </header>
+
+        <!--
+        """""
+        左側欄：本頁導覽 + 參觀小提醒
+        Left column: local navigation + visitor tips
+        """""
+        -->
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <nav class="sidebar-box local-nav" aria-labelledby="local-nav-title">
+                    <h2 id="local-nav-title">On this page</h2>
+                    <ul>
+                        <li><a href="#all-sights">All sights</a></li>
+                        <li><a href="#one-day">Tainan in one day</a></li>
+                        <li><a href="#tips">Visitor tips</a></li>
+                    </ul>
+                </nav>
+
+                <section class="sidebar-box" id="tips" aria-labelledby="tips-title">
+                    <h2 id="tips-title">Visitor tips</h2>
+                    <ul>
+                        <li>Most historic sites close at 17:30, Chihkan Tower is open until 21:30.</li>
+                        <li>Temples are free – please dress modestly and do not step on the door threshold.</li>
+                        <li>Summer afternoons are very hot: visit museums at noon and walk outside in the evening.</li>
+                    </ul>
+                </section>
+            </div>
+        </aside>
+
+        <div class="content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">Sights</li>
+                </ol>
+            </nav>
+
+            <section id="all-sights" aria-labelledby="all-sights-title">
+                <h2 id="all-sights-title">All sights</h2>
+                <p>Choose a category. Click a photo to see it bigger.</p>
+
+                <!--
+                """""
+                分類按鈕：先用 hidden 藏起來，sights.js 執行後才顯示
+                （沒有 JavaScript 時按鈕沒有用，所有景點會直接全部顯示）
+                Filter buttons: hidden at first, shown by sights.js
+                (without JavaScript the buttons do nothing, so all sights are simply shown)
+                """""
+                -->
+                <div class="filter-bar" role="group" aria-label="Filter sights by category" hidden>
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="history" aria-pressed="false">History</button>
+                    <button type="button" data-filter="temple" aria-pressed="false">Temples</button>
+                    <button type="button" data-filter="museum" aria-pressed="false">Museums &amp; shopping</button>
+                    <button type="button" data-filter="outdoor" aria-pressed="false">Outdoors</button>
+                </div>
+                <!-- 篩選結果唸給螢幕閱讀器聽 / filter result read to screen reader users -->
+                <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+                <!--
+                """""
+                景點卡片：data-category 是分類，id 讓其他頁面可以連到這張卡片
+                Sight cards: data-category is the category, the id lets other pages link here
+                """""
+                -->
+                <ul class="card-grid" id="sight-list">
+                    <!-- 歷史 / History -->
+                    <li class="card" id="chihkan" data-category="history">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/chihkan.jpg" alt="Chihkan Tower lit up in the evening" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">History</span>
+                            <h3>Chihkan Tower <span class="zh">赤崁樓</span></h3>
+                            <p>Built by the Dutch in 1653 as Fort Provintia, later topped with two Chinese pavilions. Look for the nine stone turtles carrying stone tablets.</p>
+                            <ul class="card-meta">
+                                <li>West Central District</li>
+                                <li>Daily 8:30 – 21:30</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="card" id="golden-castle" data-category="history">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/golden-castle.jpg" alt="Brick gate of the Eternal Golden Castle" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">History</span>
+                            <h3>Eternal Golden Castle <span class="zh">億載金城</span></h3>
+                            <p>A star-shaped cannon fort from 1876 surrounded by a moat. Walk on the walls and look out over the harbour.</p>
+                            <ul class="card-meta">
+                                <li>Anping District</li>
+                                <li>Daily 8:30 – 17:30</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="card" id="tree-house" data-category="history">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/tree-house.jpg" alt="Banyan roots growing over old brick walls" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">History</span>
+                            <h3>Anping Tree House <span class="zh">安平樹屋</span></h3>
+                            <p>A former warehouse of the British trading company Tait &amp; Co. – today the banyan trees are the walls and the roof.</p>
+                            <ul class="card-meta">
+                                <li>Anping District</li>
+                                <li>Daily 8:30 – 17:30</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="card" id="shennong" data-category="history">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/shennong.jpg" alt="Narrow Shennong Street with lanterns" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">History</span>
+                            <h3>Shennong Street <span class="zh">神農街</span></h3>
+                            <p>A narrow Qing-era street with wooden shop houses, small bars and galleries. Most beautiful after dark.</p>
+                            <ul class="card-meta">
+                                <li>West Central District</li>
+                                <li>Always open, shops from ca. 11:00</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- 廟宇 / Temples -->
+                    <li class="card" id="confucius" data-category="temple">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/confucius.jpg" alt="Red walls and roofs of the Confucius Temple" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">Temple</span>
+                            <h3>Confucius Temple <span class="zh">臺南孔廟</span></h3>
+                            <p>Founded in 1665 as the "First Academy of Taiwan". A quiet garden with old trees in the middle of the city.</p>
+                            <ul class="card-meta">
+                                <li>Nanmen Road</li>
+                                <li>Daily 8:30 – 17:30</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="card" id="mazu" data-category="temple">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/mazu.jpg" alt="Grand Mazu Temple decorated with red lanterns" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">Temple</span>
+                            <h3>Grand Mazu Temple <span class="zh">大天后宮</span></h3>
+                            <p>Once the palace of a Ming prince, it became the first official temple of Mazu, the goddess of the sea.</p>
+                            <ul class="card-meta">
+                                <li>Yongfu Road</li>
+                                <li>Daily 6:00 – 21:00</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="card" id="koxinga" data-category="temple">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/koxinga.jpg" alt="Entrance gate of the Koxinga Ancestral Shrine" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">Temple</span>
+                            <h3>Koxinga Shrine <span class="zh">延平郡王祠</span></h3>
+                            <p>Shrine dedicated to the general Koxinga, with a small museum of Tainan history next door.</p>
+                            <ul class="card-meta">
+                                <li>Kaishan Road</li>
+                                <li>Daily 8:30 – 17:30</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- 博物館與購物 / Museums & shopping -->
+                    <li class="card" id="chimei" data-category="museum">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/chimei.jpg" alt="White palace of the Chimei Museum with a fountain" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">Museum</span>
+                            <h3>Chimei Museum <span class="zh">奇美博物館</span></h3>
+                            <p>A private museum with one of the world's largest violin collections, Western paintings, arms and natural history.</p>
+                            <ul class="card-meta">
+                                <li>Rende District</li>
+                                <li>9:30 – 17:30, closed on Wednesdays</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="card" id="art-museum" data-category="museum">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/art-museum.jpg" alt="White geometric roof of Tainan Art Museum Building 2" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">Museum</span>
+                            <h3>Tainan Art Museum <span class="zh">臺南市美術館</span></h3>
+                            <p>Building 2, designed by architect Shigeru Ban, is covered by a roof of white pentagons that make shadows like flowers.</p>
+                            <ul class="card-meta">
+                                <li>West Central District</li>
+                                <li>10:00 – 18:00, closed on Mondays</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="card" id="hayashi" data-category="museum">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/hayashi.jpg" alt="Five-storey Hayashi Department Store building" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">Shopping</span>
+                            <h3>Hayashi Department Store <span class="zh">林百貨</span></h3>
+                            <p>Opened in 1932 and restored in 2014. Shop for local design souvenirs and see the old rooftop shrine.</p>
+                            <ul class="card-meta">
+                                <li>Zhongyi Road</li>
+                                <li>Daily 11:00 – 21:00</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- 戶外 / Outdoors -->
+                    <li class="card" id="sicao" data-category="outdoor">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/sicao.jpg" alt="Tourist boat in a tunnel of mangrove trees" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">Outdoors</span>
+                            <h3>Sicao Green Tunnel <span class="zh">四草綠色隧道</span></h3>
+                            <p>Take a small boat through mangroves in Taijiang National Park and watch for crabs and birds.</p>
+                            <ul class="card-meta">
+                                <li>Annan District</li>
+                                <li>Boats 8:30 – 16:30</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="card" id="canal" data-category="outdoor">
+                        <figure class="card-img">
+                            <button type="button"><img src="images/canal.jpg" alt="The Tainan Canal at night" loading="lazy"></button>
+                        </figure>
+                        <div class="card-body">
+                            <span class="tag">Outdoors</span>
+                            <h3>Tainan Canal <span class="zh">臺南運河</span></h3>
+                            <p>Walk or cycle along the canal to Anping, or take an evening boat tour with city lights.</p>
+                            <ul class="card-meta">
+                                <li>Between the old town and Anping</li>
+                                <li>Boat tours 9:00 – 21:00</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 一日遊路線：有編號的步驟清單 / one-day route: numbered steps -->
+            <section id="one-day">
+                <h2>Tainan in one day</h2>
+                <p>Our suggested walking and cycling route for first-time visitors:</p>
+                <ol class="steps">
+                    <li><strong>Morning:</strong> beef soup breakfast, then the Confucius Temple and the Hayashi Department Store across the street.</li>
+                    <li><strong>Lunch:</strong> danzai noodles near Chihkan Tower, visit the tower and the Grand Mazu Temple.</li>
+                    <li><strong>Afternoon:</strong> bus or bike to Anping – Tree House, Fort Zeelandia and Eternal Golden Castle.</li>
+                    <li><strong>Evening:</strong> canal boat back to town and a drink on Shennong Street.</li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <!--
+    """""
+    放大照片的視窗（<dialog> 元素，由 sights.js 打開）
+    Lightbox for bigger photos (<dialog> element, opened by sights.js)
+    """""
+    -->
+    <dialog class="lightbox" id="lightbox" aria-label="Photo preview">
+        <img src="images/logo.svg" alt="">
+        <p></p>
+        <button class="lightbox-close" type="button" aria-label="Close photo">&times;</button>
+    </dialog>
+
+    <!--
+    """""
+    頁尾（每一頁都一樣）
+    Footer (same on every page)
+    """""
+    -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section>
+                <h2>Discover Tainan</h2>
+                <p>An unofficial visitor guide created as a student project for the course Internet Applications (ITW), VUT Brno.</p>
+                <p>Local time in Tainan: <strong id="tainan-time">–</strong></p>
+            </section>
+            <nav aria-label="Footer menu">
+                <h2>Quick links</h2>
+                <ul>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events &amp; news</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Visitor centre</h2>
+                <address>
+                    Tainan Railway Station<br>
+                    No. 4, Sec. 2, Beimen Rd.<br>
+                    North District, Tainan<br>
+                    Tel. 0800-011-765
+                </address>
+            </section>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> Team Tainan · Photos: Wikimedia Commons (see <a href="contact.html#credits">credits</a>)</p>
+        </div>
+    </footer>
+</body>
+</html>

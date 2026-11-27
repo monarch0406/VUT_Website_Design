@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!--
+"""""
+美食頁：必吃小吃、在地早餐、夜市、價格表
+Food page: must-try snacks, local breakfast, night markets, price guide
+"""""
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food – Discover Tainan</title>
+    <meta name="description" content="What to eat in Tainan: danzai noodles, beef soup, coffin bread, night markets and a price guide.">
+    <meta name="author" content="Team Tainan – ITW project">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <!--
+    """""
+    頁首與全站導覽列（每一頁都一樣）
+    Header with global navigation (same on every page)
+    """""
+    -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span>Discover <strong>Tainan</strong></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+                <span class="menu-icon" aria-hidden="true"></span>
+                <span class="menu-label">Menu</span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html" aria-current="page">Food</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--
+    """""
+    主要內容：CSS Grid 版面（橫幅 / 左側欄 / 右側內容）
+    Main content: CSS Grid layout (banner / left sidebar / right content)
+    """""
+    -->
+    <main id="content" class="layout">
+        <header class="page-banner page-banner--food">
+            <h1>Food &amp; Drink</h1>
+            <p>Taiwanese people travel to Tainan just to eat. Here is why.</p>
+        </header>
+
+        <!--
+        """""
+        左側欄：本頁導覽 + 實用中文
+        Left column: local navigation + useful phrases
+        """""
+        -->
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <nav class="sidebar-box local-nav" aria-labelledby="local-nav-title">
+                    <h2 id="local-nav-title">On this page</h2>
+                    <ul>
+                        <li><a href="#snacks">Must-try snacks</a></li>
+                        <li><a href="#breakfast">Breakfast like a local</a></li>
+                        <li><a href="#night-markets">Night markets</a></li>
+                        <li><a href="#prices">Price guide</a></li>
+                    </ul>
+                </nav>
+
+                <section class="sidebar-box" aria-labelledby="phrases-title">
+                    <h2 id="phrases-title">Useful phrases</h2>
+                    <dl class="fact-list">
+                        <dt>Hǎo chī! <span class="zh">好吃</span></dt>
+                        <dd>Delicious!</dd>
+                        <dt>Bú yào là <span class="zh">不要辣</span></dt>
+                        <dd>Not spicy, please</dd>
+                        <dt>Duōshǎo qián? <span class="zh">多少錢</span></dt>
+                        <dd>How much is it?</dd>
+                    </dl>
+                </section>
+            </div>
+        </aside>
+
+        <div class="content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">Food</li>
+                </ol>
+            </nav>
+
+            <!--
+            """""
+            必吃小吃：三張有照片的卡片 + 其他推薦清單
+            Must-try snacks: three photo cards + a list of other dishes
+            """""
+            -->
+            <section id="snacks">
+                <h2>Must-try snacks</h2>
+                <p>Tainan food is a little sweeter than in the rest of Taiwan – a memory of the times when the city was rich from the sugar trade.</p>
+
+                <ul class="card-grid">
+                    <li class="card">
+                        <figure class="card-img">
+                            <img src="images/danzai.jpg" alt="Danzai noodles with minced pork and a shrimp" loading="lazy">
+                        </figure>
+                        <div class="card-body">
+                            <h3>Danzai noodles <span class="zh">擔仔麵</span></h3>
+                            <p>Invented by a fisherman in 1895 to earn money in the typhoon season. Small bowl, big taste.</p>
+                            <span class="tag">from 60 NT$</span>
+                        </div>
+                    </li>
+                    <li class="card">
+                        <figure class="card-img">
+                            <img src="images/beef-soup.jpg" alt="Bowl of beef soup with thin slices of beef" loading="lazy">
+                        </figure>
+                        <div class="card-body">
+                            <h3>Beef soup <span class="zh">牛肉湯</span></h3>
+                            <p>Thin slices of fresh beef "cooked" by pouring hot broth over them. Best eaten early in the morning.</p>
+                            <span class="tag">from 120 NT$</span>
+                        </div>
+                    </li>
+                    <li class="card">
+                        <figure class="card-img">
+                            <img src="images/coffin-bread.jpg" alt="Thick fried toast filled with creamy stew" loading="lazy">
+                        </figure>
+                        <div class="card-body">
+                            <h3>Coffin bread <span class="zh">棺材板</span></h3>
+                            <p>A thick piece of fried toast filled with creamy chicken and seafood stew. The name comes from its shape.</p>
+                            <span class="tag">from 70 NT$</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3>More to try</h3>
+                <ul>
+                    <li><strong>Milkfish congee</strong> <span class="zh">虱目魚粥</span> – rice porridge with the city's favourite fish.</li>
+                    <li><strong>Shrimp rolls</strong> <span class="zh">蝦捲</span> – crispy fried rolls, a speciality of Anping.</li>
+                    <li><strong>Oyster omelette</strong> <span class="zh">蚵仔煎</span> – with sweet and slightly spicy sauce.</li>
+                    <li><strong>Douhua</strong> <span class="zh">豆花</span> – soft tofu pudding with syrup, a perfect dessert on a hot day.</li>
+                </ul>
+            </section>
+
+            <!-- 在地早餐：圖片靠右、文字繞著圖片（float）/ local breakfast: floating photo -->
+            <section id="breakfast">
+                <h2>Breakfast like a local</h2>
+                <figure class="float-figure">
+                    <img src="images/shennong.jpg" alt="Old shop houses with lanterns in the early evening" loading="lazy">
+                    <figcaption>Many famous food stalls are hidden in the old town lanes.</figcaption>
+                </figure>
+                <p>Many famous food stalls open at 5 or 6 in the morning and close as soon as they sell out. If you want the best beef soup, set your alarm clock – by 10 o'clock some shops are already closed.</p>
+                <p>Cattle are slaughtered during the night, so the meat comes to the restaurants only a few hours later. That freshness is the secret of the dish.</p>
+                <p>If raw meat is not for you, try a lighter breakfast of milkfish congee or a sesame bun with soy milk.</p>
+                <p class="note clear">Tip: queues are a good sign. Locals wait in line only for the best places.</p>
+            </section>
+
+            <!-- 夜市：每個夜市只在固定幾天營業 / night markets: each one opens only on certain days -->
+            <section id="night-markets">
+                <h2>Night markets</h2>
+                <p>Tainan's big night markets move around the city – each one is open only on certain days of the week.</p>
+                <ul class="card-grid">
+                    <li class="sidebar-box">
+                        <h3>Garden Night Market <span class="zh">花園夜市</span></h3>
+                        <p>The largest one, with hundreds of stalls.</p>
+                        <p><span class="market-days">Thu, Sat, Sun</span> · 17:00 – 24:00</p>
+                    </li>
+                    <li class="sidebar-box">
+                        <h3>Dadong Night Market <span class="zh">大東夜市</span></h3>
+                        <p>Popular with students, many games.</p>
+                        <p><span class="market-days">Mon, Tue, Fri</span> · 17:00 – 24:00</p>
+                    </li>
+                    <li class="sidebar-box">
+                        <h3>Wusheng Night Market <span class="zh">武聖夜市</span></h3>
+                        <p>Local atmosphere, cheap snacks.</p>
+                        <p><span class="market-days">Wed, Sat</span> · 17:00 – 24:00</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!--
+            """""
+            價格表：表格只用來放資料，不用來排版（作業規定）
+            Price guide: the table holds data only, not page layout (assignment rule)
+            """""
+            -->
+            <section id="prices">
+                <h2>Price guide</h2>
+                <p>Typical prices in New Taiwan dollars (100 NT$ ≈ 3 EUR).</p>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <caption>What does food cost in Tainan?</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Item</th>
+                                <th scope="col">Street stall</th>
+                                <th scope="col">Restaurant</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Bowl of noodles</th>
+                                <td>60 – 90 NT$</td>
+                                <td>150 – 250 NT$</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Beef soup with rice</th>
+                                <td>120 – 180 NT$</td>
+                                <td>200 – 300 NT$</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Bubble tea</th>
+                                <td>40 – 70 NT$</td>
+                                <td>–</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Dinner for two</th>
+                                <td>300 – 500 NT$</td>
+                                <td>800 – 2,000 NT$</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!--
+    """""
+    頁尾（每一頁都一樣）
+    Footer (same on every page)
+    """""
+    -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section>
+                <h2>Discover Tainan</h2>
+                <p>An unofficial visitor guide created as a student project for the course Internet Applications (ITW), VUT Brno.</p>
+                <p>Local time in Tainan: <strong id="tainan-time">–</strong></p>
+            </section>
+            <nav aria-label="Footer menu">
+                <h2>Quick links</h2>
+                <ul>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events &amp; news</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Visitor centre</h2>
+                <address>
+                    Tainan Railway Station<br>
+                    No. 4, Sec. 2, Beimen Rd.<br>
+                    North District, Tainan<br>
+                    Tel. 0800-011-765
+                </address>
+            </section>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> Team Tainan · Photos: Wikimedia Commons (see <a href="contact.html#credits">credits</a>)</p>
+        </div>
+    </footer>
+</body>
+</html>

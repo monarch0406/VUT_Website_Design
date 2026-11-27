@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+"""""
+活動頁：活動行事曆、近期活動、城市新聞
+Events page: event calendar, upcoming events, city news
+"""""
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events &amp; News – Discover Tainan</title>
+    <meta name="description" content="Calendar of festivals and events in Tainan and the latest city news.">
+    <meta name="author" content="Team Tainan – ITW project">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <script src="js/main.js"></script>
+    <!-- 行事曆程式 / calendar script -->
+    <script src="js/events.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <!--
+    """""
+    頁首與全站導覽列（每一頁都一樣）
+    Header with global navigation (same on every page)
+    """""
+    -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span>Discover <strong>Tainan</strong></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+                <span class="menu-icon" aria-hidden="true"></span>
+                <span class="menu-label">Menu</span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html" aria-current="page">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--
+    """""
+    主要內容：CSS Grid 版面（橫幅 / 左側欄 / 右側內容）
+    Main content: CSS Grid layout (banner / left sidebar / right content)
+    """""
+    -->
+    <main id="content" class="layout">
+        <header class="page-banner page-banner--events">
+            <h1>Events &amp; News</h1>
+            <p>Lanterns, fireworks, temple parades and markets – something is always happening in Tainan.</p>
+        </header>
+
+        <!--
+        """""
+        左側欄：本頁導覽 + 節慶季節
+        Left column: local navigation + festival seasons
+        """""
+        -->
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <nav class="sidebar-box local-nav" aria-labelledby="local-nav-title">
+                    <h2 id="local-nav-title">On this page</h2>
+                    <ul>
+                        <li><a href="#calendar-section">Event calendar</a></li>
+                        <li><a href="#upcoming">Upcoming events</a></li>
+                        <li><a href="#news">City news</a></li>
+                    </ul>
+                </nav>
+
+                <section class="sidebar-box" aria-labelledby="seasons-title">
+                    <h2 id="seasons-title">Festival seasons</h2>
+                    <dl class="fact-list">
+                        <dt>January – February</dt>
+                        <dd>Lunar New Year, Lantern Festival, Yanshui fireworks</dd>
+                        <dt>April – May</dt>
+                        <dd>Mazu pilgrimages and temple parades</dd>
+                        <dt>October – November</dt>
+                        <dd>Art and design weeks, cycling events</dd>
+                        <dt>December</dt>
+                        <dd>Christmas lights on the canal</dd>
+                    </dl>
+                </section>
+            </div>
+        </aside>
+
+        <div class="content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">Events &amp; News</li>
+                </ol>
+            </nav>
+
+            <!--
+            """""
+            行事曆：格子由 events.js 產生（CSS Grid 7 欄 = 一週 7 天）
+            Calendar: the grid is built by events.js (7 CSS Grid columns = 7 days)
+            """""
+            -->
+            <section id="calendar-section" aria-labelledby="calendar-title">
+                <h2 id="calendar-title">Event calendar</h2>
+                <p>Days with an event are marked with a dot. Click a day to see what is on.</p>
+
+                <div class="calendar" id="calendar">
+                    <div class="calendar-head">
+                        <button type="button" id="prev-month" aria-label="Previous month">‹</button>
+                        <!-- aria-live：月份改變時螢幕閱讀器會唸出來 / announced when the month changes -->
+                        <h3 id="month-title" aria-live="polite">Calendar</h3>
+                        <button type="button" id="next-month" aria-label="Next month">›</button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- 沒有 JavaScript 時顯示的文字 / text shown without JavaScript -->
+                        <noscript><p>Please enable JavaScript to see the calendar. The list of events is below.</p></noscript>
+                    </div>
+                </div>
+
+                <!-- 點選日期後的活動清單 / events of the clicked day -->
+                <div id="day-events" aria-live="polite">
+                    <h3 id="day-title">Choose a day</h3>
+                    <ul class="event-list" id="day-list"></ul>
+                </div>
+            </section>
+
+            <!--
+            """""
+            近期活動：events.js 會換成最新清單；這裡的兩項是沒有 JavaScript 時的備用內容
+            Upcoming events: replaced by events.js; these two items are the fallback without JavaScript
+            """""
+            -->
+            <section id="upcoming" aria-labelledby="upcoming-title">
+                <h2 id="upcoming-title">Upcoming events</h2>
+                <ul class="event-list" id="upcoming-list">
+                    <li>
+                        <h4>Canal Christmas Lights</h4>
+                        <p class="event-date"><time datetime="2026-12-01">1 December 2026</time> – <time datetime="2027-01-04">4 January 2027</time></p>
+                    </li>
+                    <li>
+                        <h4>Lantern Festival &amp; Yanshui Beehive Fireworks</h4>
+                        <p class="event-date"><time datetime="2027-02-20">20 February 2027</time></p>
+                    </li>
+                </ul>
+            </section>
+
+            <!--
+            """""
+            城市新聞：每則新聞是一個 <article>，平板以上圖片在左、文字在右
+            City news: every story is an <article>, photo left and text right on tablets
+            """""
+            -->
+            <section id="news" aria-labelledby="news-title">
+                <h2 id="news-title">City news</h2>
+
+                <article class="news-article" id="news-lights">
+                    <img src="images/canal.jpg" alt="Lights reflected in the Tainan Canal" loading="lazy">
+                    <div>
+                        <time datetime="2026-11-20">20 November 2026</time>
+                        <h3>Christmas lights return to the Tainan Canal</h3>
+                        <p>From 1 December the canal between the old town and Anping will be decorated with more than 100,000 LED lights. Light boats will run every evening from 18:00 to 22:00 and a small Christmas market will open on weekends next to the Anping canal bridge.</p>
+                    </div>
+                </article>
+
+                <article class="news-article" id="news-bus">
+                    <img src="images/golden-castle.jpg" alt="Gate of the Eternal Golden Castle" loading="lazy">
+                    <div>
+                        <time datetime="2026-11-12">12 November 2026</time>
+                        <h3>New tourist bus line 99 connects Anping and the old town</h3>
+                        <p>The new circular bus line stops at Chihkan Tower, the Confucius Temple, Anping Old Fort, the Tree House and the Eternal Golden Castle. Buses run every 20 minutes and a one-day ticket costs 80 NT$.</p>
+                    </div>
+                </article>
+
+                <article class="news-article" id="news-museum">
+                    <img src="images/art-museum.jpg" alt="White roof of Tainan Art Museum Building 2" loading="lazy">
+                    <div>
+                        <time datetime="2026-11-03">3 November 2026</time>
+                        <h3>Tainan Art Museum opens a new photo exhibition</h3>
+                        <p>"Old Streets, New Faces" shows 150 photographs of Tainan neighbourhoods taken from the 1950s until today. The exhibition is open in Building 2 until the end of February; entrance is free for students.</p>
+                    </div>
+                </article>
+
+                <p class="note">All news and events on this site are imaginary – the site is a student project.</p>
+            </section>
+        </div>
+    </main>
+
+    <!--
+    """""
+    頁尾（每一頁都一樣）
+    Footer (same on every page)
+    """""
+    -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section>
+                <h2>Discover Tainan</h2>
+                <p>An unofficial visitor guide created as a student project for the course Internet Applications (ITW), VUT Brno.</p>
+                <p>Local time in Tainan: <strong id="tainan-time">–</strong></p>
+            </section>
+            <nav aria-label="Footer menu">
+                <h2>Quick links</h2>
+                <ul>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="sights.html">Sights</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="events.html">Events &amp; news</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Visitor centre</h2>
+                <address>
+                    Tainan Railway Station<br>
+                    No. 4, Sec. 2, Beimen Rd.<br>
+                    North District, Tainan<br>
+                    Tel. 0800-011-765
+                </address>
+            </section>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> Team Tainan · Photos: Wikimedia Commons (see <a href="contact.html#credits">credits</a>)</p>
+        </div>
+    </footer>
+</body>
+</html>
