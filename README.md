@@ -9,6 +9,14 @@ Team project for the course **Internet Applications (ITW)**, Faculty of Informat
 
 ---
 
+## Team members / 組員
+
+- YU-KAI CHEN
+- IN-YUAN CHEN
+- SZU-CHI LIN
+
+---
+
 ## Pages / 頁面
 
 | Page / 頁面 | File / 檔案 | Content / 內容 |

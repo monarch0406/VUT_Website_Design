@@ -42,8 +42,13 @@ Discover Tainan – main stylesheet (shared by all pages)
     --c-muted: #6b5f57;        /* 次要文字 / secondary text */
     --c-line: #e6dccd;         /* 分隔線 / dividing lines */
 
-    --font-body: "Segoe UI", "Noto Sans TC", Arial, sans-serif;
-    --font-head: Georgia, "Noto Serif TC", "Times New Roman", serif;
+    /* 英文字體在前，中文字體在後：英文字母用前面的，中文字找不到就用後面的
+       English fonts first, Chinese fonts after: Chinese characters fall back to them */
+    --font-body: "Segoe UI", Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
+    --font-head: Georgia, "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif;
+    /* 中文名稱專用（思源宋體，載不到就用微軟正黑體）
+       for Chinese names (Noto Serif TC, Microsoft JhengHei as fallback) */
+    --font-zh: "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", serif;
 
     --header-h: 64px;          /* 頁首高度 / header height */
     --radius: 10px;            /* 圓角 / rounded corners */
@@ -122,9 +127,12 @@ a:focus {
     color: var(--c-muted);
 }
 
-.zh {                          /* 英文旁邊的中文名稱 / Chinese names next to English ones */
+/* 英文旁邊的中文名稱，例如 (臺南) / Chinese names next to English ones, e.g. (臺南) */
+.zh {
+    font-family: var(--font-zh);
+    font-weight: 500;
+    font-size: 0.9em;              /* 比旁邊的英文小一點 / a bit smaller than the English text */
     color: var(--c-muted);
-    font-weight: normal;
 }
 
 
@@ -488,6 +496,25 @@ a:focus {
     margin-top: 0;
 }
 
+/* 置中標題下面的短金線 / short gold line under centered titles */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin: 0.6rem auto 0;
+    border-radius: 3px;
+    background: var(--c-gold);
+}
+
+/* 整個螢幕寬的淺米色區塊，用來分隔上下內容
+   full-width light beige band that separates sections */
+.band-light {
+    background: #f1e7d8;
+    border-top: 1px solid var(--c-line);
+    border-bottom: 1px solid var(--c-line);
+}
+
 .section-title + .lead {
     max-width: 45rem;
     margin: -0.5rem auto 2rem;
@@ -824,7 +851,8 @@ a:focus {
     flex: 1 1 260px;   /* 佔 1 份 / takes 1 part */
 }
 
-/* 「數字看台南」/ "Tainan in numbers" */
+/* 「數字看台南」：2 × 2 的格子，四格一樣大
+   "Tainan in numbers": a 2 × 2 grid, all boxes the same size */
 .numbers {
     list-style: none;
     margin: 0;
@@ -835,18 +863,22 @@ a:focus {
 }
 
 .numbers li {
-    padding: 1rem;
-    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    border-left: 4px solid var(--c-gold);   /* 左邊金色線 / gold line on the left */
+    border-radius: 0 var(--radius) var(--radius) 0;
     background: var(--c-paper);
     box-shadow: var(--shadow);
-    text-align: center;
+    color: var(--c-muted);
+    font-size: 0.95rem;
 }
 
 .numbers strong {
     display: block;
-    font-family: var(--font-head);
-    font-size: 1.8rem;
+    font-family: var(--font-body);
+    font-size: 1.7rem;
+    line-height: 1.2;
     color: var(--c-red);
+    white-space: nowrap;                     /* 數字不換行 / the number never wraps */
 }
 
 /* 深紅色的整條區塊 / full-width dark red band */
@@ -1479,10 +1511,6 @@ a:focus {
 
 /* 小螢幕（手機橫放）以上 / small devices (landscape phones) and up */
 @media only screen and (min-width: 576px) {
-    .numbers {
-        grid-template-columns: repeat(4, 1fr);   /* 數字變成一排 4 個 / 4 in a row */
-    }
-
     .float-figure {
         float: right;                /* 圖片靠右，文字繞過去 / photo right, text flows around */
         width: 45%;
@@ -1498,6 +1526,10 @@ a:focus {
         grid-template-areas:
             "banner  banner"
             "sidebar content";
+    }
+
+    .highlight-grid {                /* 首頁精選：2 欄 / home highlights: 2 columns */
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .sidebar-inner {                 /* 側欄跟著捲動 / sidebar sticks while scrolling */
@@ -1533,6 +1565,10 @@ a:focus {
     .js .main-nav {
         display: block;
         flex-basis: auto;
+    }
+
+    .highlight-grid {                /* 首頁精選：3 欄，6 張剛好 3 × 2 / 3 columns, 6 cards = 3 × 2 */
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .main-nav ul {
